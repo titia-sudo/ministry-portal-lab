@@ -1,7 +1,6 @@
 import threading
 import unittest
 from http.server import HTTPServer
-from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from portal.app import PortalHandler
@@ -10,13 +9,23 @@ from portal.app import PortalHandler
 class PortalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = HTTPServer(
-            ("127.0.0.1", 0),
-            PortalHandler
-        )
+        cls.server = HTTPServer(("127.0.0.1", 0), PortalHandler)
         cls.port = cls.server.server_address[1]
         cls.thread = threading.Thread(
             target=cls.server.serve_forever,
-            daemon=True
+            daemon=True,
         )
         cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.thread.join()
+        cls.server.server_close()
+
+    def test_health(self):
+        url = f"http://127.0.0.1:{self.port}/health"
+
+        with urlopen(url, timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), b"OK")

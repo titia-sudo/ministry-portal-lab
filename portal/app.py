@@ -29,4 +29,3 @@ if __name__ == "__main__":
     server = HTTPServer(("0.0.0.0", port), PortalHandler)
     print(f"Portal listening on port {port}", flush=True)
     server.serve_forever()
-PY
