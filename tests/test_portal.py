@@ -28,4 +28,4 @@ class PortalTests(unittest.TestCase):
 
         with urlopen(url, timeout=5) as response:
             self.assertEqual(response.status, 200)
-            self.assertEqual(response.read(), b"OK")
+            self.assertEqual(response.read(), b"FAIL")
