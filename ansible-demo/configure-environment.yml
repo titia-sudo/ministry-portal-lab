@@ -1,0 +1,15 @@
+- hosts: training_servers
+  gather_facts: true
+
+  tasks:
+    - name: Create environment directory
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/devops-lab/managed-environment"
+        state: directory
+        mode: "0755"
+
+    - name: Configure environment
+      ansible.builtin.copy:
+        dest: "{{ ansible_facts['env']['HOME'] }}/devops-lab/managed-environment/environment.conf"
+        content: "Environment: Development\nManaged by: Ansible\n"
+        mode: "0644"
