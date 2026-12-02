@@ -4,3 +4,9 @@ __pycache__
 *.pyc
 .venv
 logs
+
+# Generated monitoring manifests
+rendered*.yaml
+candidate-prometheus.yml
+candidate-alerting-rules.yml
+values.pre-blackbox.yaml
