@@ -1,3 +1,4 @@
+
 import threading
 import unittest
 from http.server import HTTPServer
@@ -29,3 +30,12 @@ class PortalTests(unittest.TestCase):
         with urlopen(url, timeout=5) as response:
             self.assertEqual(response.status, 200)
             self.assertEqual(response.read(), b"OK")
+    def test_portal_banner(self):
+        url = f"http://127.0.0.1:{self.port}/"
+
+        with urlopen(url, timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(
+                response.read(),
+                b"Ministry Administrative Services Portal - DevOps Capstone"
+            )
